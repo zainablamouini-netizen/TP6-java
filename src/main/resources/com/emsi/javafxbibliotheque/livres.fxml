@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.emsi.javafxbibliotheque.LivresController">
+    
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <TextField fx:id="champTitre" promptText="Titre"/>
+            <TextField fx:id="champAuteur" promptText="Auteur"/>
+            <TextField fx:id="champAnnee" promptText="Année"/>
+            <Button onAction="#ajouter" text="Ajouter"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colId" text="Id" prefWidth="50"/>
+                <TableColumn fx:id="colTitre" text="Titre" prefWidth="200"/>
+                <TableColumn fx:id="colAuteur" text="Auteur" prefWidth="150"/>
+                <TableColumn fx:id="colAnnee" text="Année" prefWidth="80"/>
+                <TableColumn fx:id="colDispo" text="Disponible" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button onAction="#supprimer" text="Supprimer"/>
+            <Button onAction="#emprunterRendre" text="Emprunter / Rendre"/>
+            <TextField fx:id="champRecherche" promptText="Auteur"/>
+            <Button onAction="#rechercher" text="Rechercher"/>
+            <Label fx:id="message"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

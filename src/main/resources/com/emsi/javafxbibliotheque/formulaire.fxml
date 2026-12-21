@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.emsi.javafxbibliotheque.FormulaireController">
+    
+    <left>
+        <GridPane hgap="10" vgap="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            
+            <Label text="Titre :" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="champTitre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            
+            <Label text="Auteur :" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="champAuteur" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            
+            <Label text="Année :" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="champAnnee" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            
+            <CheckBox fx:id="caseDispo" selected="true" text="Disponible" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+            
+            <Button onAction="#ajouter" text="Ajouter" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+        </GridPane>
+    </left>
+    
+    <center>
+        <ListView fx:id="liste"/>
+    </center>
+    
+    <bottom>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Button onAction="#supprimer" text="Supprimer"/>
+            <Label fx:id="compteur"/>
+        </HBox>
+    </bottom>
+    
+</BorderPane>
